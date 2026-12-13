@@ -1,0 +1,5 @@
+.git
+target
+src/main/resources/db.properties
+.env
+.env.*
