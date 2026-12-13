@@ -13,8 +13,32 @@ public class DBConnection {
     private static String user;
     private static String password;
 
-    // Runs once, when the class is first used: reads db.properties and loads the MySQL driver
+    // Use hosting environment variables when supplied; otherwise keep the local Eclipse setup.
     static {
+        try {
+            String hostedUrl = System.getenv("DB_URL");
+            if (hostedUrl != null && !hostedUrl.isBlank()) {
+                url = hostedUrl;
+                user = requireEnv("DB_USER");
+                password = requireEnv("DB_PASSWORD");
+            } else {
+                loadLocalConfig();
+            }
+            Class.forName("com.mysql.cj.jdbc.Driver");
+        } catch (IOException | ClassNotFoundException e) {
+            throw new IllegalStateException("Could not set up the database connection", e);
+        }
+    }
+
+    private static String requireEnv(String name) {
+        String value = System.getenv(name);
+        if (value == null || value.isBlank()) {
+            throw new IllegalStateException(name + " must be configured when using DB_URL");
+        }
+        return value;
+    }
+
+    private static void loadLocalConfig() throws IOException {
         try (InputStream in = DBConnection.class.getResourceAsStream("/db.properties")) {
             if (in == null) {
                 throw new RuntimeException(
