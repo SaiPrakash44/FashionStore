@@ -1,0 +1,34 @@
+</main>
+
+<footer class="site-footer">
+    <div class="footer-inner">
+        <div class="footer-col">
+            <h4>FashionStore</h4>
+            <p>Clothing for men, women and kids. A learning project built with JSP, JDBC and MySQL.</p>
+        </div>
+
+        <div class="footer-col">
+            <h4>Shop</h4>
+            <c:forEach var="cat" items="${categories}">
+                <a href="${ctx}/products?category=${cat.categoryId}"><c:out value="${cat.categoryName}" /></a>
+            </c:forEach>
+        </div>
+
+        <div class="footer-col">
+            <h4>My Account</h4>
+            <a href="${ctx}/login">Login</a>
+            <a href="${ctx}/orders">My Orders</a>
+            <a href="${ctx}/profile">Profile</a>
+            <a href="${ctx}/cart">Bag</a>
+        </div>
+    </div>
+    <div class="footer-bottom">&copy; 2026 FashionStore</div>
+</footer>
+
+<script src="${ctx}/assets/js/script.js"></script>
+<c:if test="${not empty pageJs}">
+    <script src="${ctx}/assets/js/${pageJs}"></script>
+</c:if>
+
+</body>
+</html>

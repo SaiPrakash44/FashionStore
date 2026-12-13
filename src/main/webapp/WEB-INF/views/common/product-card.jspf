@@ -1,0 +1,15 @@
+<a class="product-card" href="${ctx}/product?id=${p.productId}">
+    <div class="card-image">
+        <span class="card-placeholder"><c:out value="${p.categoryName}" /></span>
+        <img src="${ctx}/${p.imageUrl}" alt="<c:out value='${p.productName}' />"
+             loading="lazy" onerror="this.style.display='none'">
+        <c:if test="${p.stock <= 0}">
+            <span class="stock-tag">Out of stock</span>
+        </c:if>
+    </div>
+    <div class="card-info">
+        <h3 class="card-title"><c:out value="${p.productName}" /></h3>
+        <p class="card-category"><c:out value="${p.categoryName}" /></p>
+        <p class="card-price">Rs. <fmt:formatNumber value="${p.price}" pattern="#,##0" /></p>
+    </div>
+</a>

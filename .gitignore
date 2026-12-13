@@ -1,0 +1,18 @@
+# Build output
+target/
+bin/
+*.class
+
+# Eclipse files (each person creates their own by importing the Maven project)
+.classpath
+.project
+.settings/
+.metadata/
+
+# Local secrets: never upload
+src/main/resources/db.properties
+
+# Other
+*.log
+Thumbs.db
+.DS_Store

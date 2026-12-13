@@ -1,0 +1,60 @@
+/* ===== Centered card (login and register) ===== */
+.auth-wrapper {
+    display: flex;
+    justify-content: center;
+    padding: 48px 16px 24px;
+    background: linear-gradient(180deg, #fff3f6 0%, #fff 60%);
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 430px;
+    align-self: flex-start;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+}
+
+.auth-banner {
+    padding: 26px 30px;
+    background: linear-gradient(120deg, var(--orange), var(--pink));
+    color: #fff;
+}
+
+.auth-banner h1 { font-size: 26px; font-weight: 800; }
+.auth-banner p { margin-top: 4px; font-size: 14px; opacity: 0.95; }
+
+.auth-body { padding: 28px 30px 30px; }
+
+/* ===== Field messages ===== */
+.field-error { display: none; margin-top: 6px; font-size: 12px; font-weight: 600; color: var(--error); }
+.has-error .field-error { display: block; }
+.has-error .form-control { border-color: var(--error); }
+
+.show-password {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: -4px 0 20px;
+    font-size: 13px;
+    color: var(--muted);
+    cursor: pointer;
+}
+
+.show-password input { accent-color: var(--pink); }
+
+.auth-body .btn { width: 100%; padding: 14px; }
+
+.auth-switch { margin-top: 20px; text-align: center; font-size: 14px; color: var(--muted); }
+.auth-switch a { font-weight: 700; color: var(--pink); }
+
+.demo-note {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--border);
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+}
